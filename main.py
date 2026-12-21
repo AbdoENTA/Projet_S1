@@ -13,3 +13,63 @@ def display_menu():
     print("7. Afficher la catégorie dominante")
     print("0. Exit")
     print("==============================================")
+
+
+#boucle khasa bach dima ndkhlo l menu
+def main(): 
+    while True:
+        display_menu()
+        choice= input("entre your choice :")
+        match choice :
+            case "1":
+                registration= input("registration:").strip()
+                brand=input("brand:").strip()
+                model=input("model:").strip()
+                category=input("category:")
+                available=input("available:").strip()
+                try:
+                    daily_rate= float(input("Tarif journalier en MAD  : "))
+                except ValueError:
+                    print("Erreur le nomber de Tarif il doit un nomber")
+                    continue #  bach nrj3o l menu
+                add_vehicle({
+                     "registration":registration,
+                     "brand":brand,
+                     "model":model,
+                     "category":category,
+                     "daily_rate":daily_rate,
+                     "available":available,
+                })
+            case"2":
+                registration=input("registration du vehicle a supprimer :")
+                delete_vehicle(registration)
+
+            case "3":
+                search_vehicle(registration)
+            case"4":
+                display_highest_rate_vehicle()
+
+            case"5":
+                display_vehicles()
+
+            case"6":
+                 registration=input("registration de vehicule :").strip()
+                 available=input("nouvelle disponibilite (oui/non) :").strip().lower()
+                 update_vehicle_availability(registration,available)
+
+            case"7":
+                display_top_category()
+            
+            case"0":
+                print("Au revoir ")
+                break
+            case _:
+                print("Erreur : ce choix n existe pes dans le menu")
+
+#had fonction dawr dyalha howa anaho kay lance main hiya lawla o ay 7aja drna liha import kaykhznha 7ta nbghiwaha
+if __name__ =="__main__":
+    main()
+
+
+            
+                
