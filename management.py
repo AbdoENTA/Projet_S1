@@ -1,0 +1,37 @@
+from data import *
+
+# ajouter un véhicule avec une immatriculation unique.
+def add_vehicle(new_vehicle):
+    for vehicle in vehicles :
+        if vehicle["registration"] == new_vehicle["registration"] :
+            print("cette vehicule deja existe !!")
+            return
+    vehicles.append(new_vehicle)
+    print(f"la vehicule {new_vehicle["brand"]} ; {new_vehicle["model"]} a été ajouter avec succée")
+    return
+
+# retirer un véhicule du parc. 
+def delete_vehicle(registration): 
+    for vehicle in vehicles :
+        if vehicle["registration"] == registration :
+            vehicles.remove(vehicle)
+            print(f"la véhicule {vehicle["brand"]};{vehicle["model"]} a été retirer avec ")
+            break 
+    print("cette registration n'existe pas ,saisir une registration valide :")
+    return
+
+# modifier la disponibilité.
+def update_vehicle_availability(registration,available):
+    for vehicle in vehicles :
+        if vehicle["registration"] == registration :
+            if vehicle["available"]!=available :
+                vehicle["available"]=available
+                print(f"{vehicle["brand"]};{vehicle["model"]};a été modifié la disponibilité avec reussit")
+                return
+
+            elif vehicle["available"]==available :
+                print("aucun modification")
+                return
+    print(f"{registration} ; n'existe pas !! ,saisir une registration valide:")
+    return
+
