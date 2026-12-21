@@ -80,3 +80,8 @@ vehicles = [
         "available": "non",
     },
 ]
+
+def save_vehicles():
+    file = open("data.py", "w")
+    file.write("vehicles = " + str(vehicles))
+    file.close()
