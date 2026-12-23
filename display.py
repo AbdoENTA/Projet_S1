@@ -1,14 +1,10 @@
 from data import *
-global registration
 def  search_vehicle(registration):
-        registration=input('cherche: ')
         # an9albo 3la wach kayn wla la
         for i in vehicles:
             if i["registration"]==registration:
                 print(i)
                 return
-        print("le vehicule n'existe pas") 
-
 
 def display_highest_rate_vehicle():
      grand_tarif=0

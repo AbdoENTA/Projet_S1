@@ -47,7 +47,18 @@ def main():
                 delete_vehicle(registration)
 
             case "3":
-                search_vehicle(registration)
+                while True:
+                    registration=input("registration de vehicule :").strip()
+                    if registration.lower() == "exit":
+                        break
+                    for i in vehicles:
+                        if i["registration"]==registration:
+                            search_vehicle(registration)
+                            break
+                    else:
+                        print("Erreur: le véhicule n'existe pas !! saisir à nouveau (ou tapez 'exit' pour revenir au menu principal).")
+                        continue
+                    break
             case"4":
                 display_highest_rate_vehicle()
 
