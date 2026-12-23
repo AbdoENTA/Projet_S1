@@ -15,7 +15,7 @@ def display_highest_rate_vehicle():
      # an9albo 3la akbar tarif
      for i in vehicles:
           if i['daily_rate'] >grand_tarif:
-               grand_tarif=i
+               grand_tarif=i['daily_rate']
      print('le plus grand tarif est de: ',i['brand'],i['model'],'de tarif',grand_tarif)
 
 
