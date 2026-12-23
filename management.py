@@ -6,7 +6,8 @@ def add_vehicle(new_vehicle):
         if vehicle["registration"] == new_vehicle["registration"] :
             print("cette vehicule deja existe !!")
             return
-    vehicles.append(new_vehicle)
+    else:
+        vehicles.append(new_vehicle)
     print(f"la vehicule {new_vehicle["brand"]} ; {new_vehicle["model"]} a été ajouter avec succée")
     return
 
