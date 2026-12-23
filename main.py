@@ -1,3 +1,5 @@
+from turtle import save
+
 from data import *
 from management import *
 from display import *
@@ -62,6 +64,7 @@ def main():
             
             case"0":
                 print("Au revoir ")
+                save_vehicles()
                 break
             case _:
                 print("Erreur : ce choix n existe pes dans le menu")
