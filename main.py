@@ -5,17 +5,6 @@ from management import *
 from display import *
 
 
-def delete_vehicle(registration):
-    for vehicle in vehicles:
-        if vehicle["registration"] == registration:
-            vehicles.remove(vehicle)
-            print(
-                f"Le véhicule {vehicle['brand']};{vehicle['model']} "
-                "a été retiré avec succès"
-            )
-            return
-
-
 def display_menu():
     print("\n========== menu  ==========")
     print("1. Ajouter un véhicule")
@@ -36,23 +25,39 @@ def main():
         choice= input("entre your choice :")
         match choice :
             case "1":
-                registration= input("registration:").strip()
-                brand=input("brand:").strip()
-                model=input("model:").strip()
-                category=input("category:")
-                available=input("available:").strip()
-                try:
-                    daily_rate= float(input("Tarif journalier en MAD  : "))
-                except ValueError:
-                    print("Erreur le nomber de Tarif il doit un nomber")
-                    continue #  bach nrj3o l menu
+                registration = input("registration: ").strip()
+                brand = input("brand: ").strip()
+                model = input("model: ").strip()
+                category = input("category: ").strip()
+
+                while True:
+                    rep = input("available (oui/non): ").strip().lower()
+                    if rep == "oui" or rep == "non":
+                        available = rep
+                        break
+                    else:
+                        print("Erreur : la disponibilité doit être 'oui' ou 'non'.")
+                while True:
+                    rate = input("Tarif journalier en MAD : ").strip()
+
+                    if rate.startswith("-"):
+                        print("Erreur : le tarif doit être positif")
+                        continue
+                    elif rate.replace(".", "", 1).isdigit():
+                        daily_rate = float(rate)
+                        if daily_rate == 0:
+                            print("Erreur : le tarif doit être positif")
+                        else:
+                            break
+                    else:
+                        print("Erreur : le tarif doit être un nombre")
                 add_vehicle({
-                     "registration":registration,
-                     "brand":brand,
-                     "model":model,
-                     "category":category,
-                     "daily_rate":daily_rate,
-                     "available":available,
+                    "registration": registration,
+                    "brand": brand,
+                    "model": model,
+                    "category": category,
+                    "daily_rate": daily_rate,
+                    "available": available,
                 })
             case "2":
                 while True:

@@ -2,13 +2,12 @@ from data import *
 
 # ajouter un véhicule avec une immatriculation unique.
 def add_vehicle(new_vehicle):
-    for vehicle in vehicles :
-        if vehicle["registration"] == new_vehicle["registration"] :
-            print("cette vehicule deja existe !!")
+    for vehicle in vehicles:
+        if vehicle["registration"] == new_vehicle["registration"]:
+            print("Ce véhicule existe déjà !!")
             return
-    else:
-        vehicles.append(new_vehicle)
-    print(f"la vehicule {new_vehicle["brand"]} ; {new_vehicle["model"]} a été ajouter avec succée")
+    vehicles.append(new_vehicle)
+    print(f"Le véhicule {new_vehicle['brand']} {new_vehicle['model']} a été ajouté avec succès")
     return
 
 # retirer un véhicule du parc. 
