@@ -104,8 +104,7 @@ def main():
                 display_top_category()
             
             case"0":
-                print("Au revoir ")
-                save_vehicles()
+                print("Au revoir 👋")
                 break
             case _:
                 print("Erreur : ce choix n existe pes dans le menu")
