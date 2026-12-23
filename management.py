@@ -15,9 +15,9 @@ def delete_vehicle(registration):
     for vehicle in vehicles :
         if vehicle["registration"] == registration :
             vehicles.remove(vehicle)
-            print(f"la véhicule {vehicle["brand"]};{vehicle["model"]} a été retirer avec ")
+            print(f"la véhicule {vehicle["brand"]};{vehicle["model"]} a été retirer avec succée")
             return
-    print("cette registration n'existe pas ,saisir une registration valide :")
+    print(f"le véhicule avec l'immatriculation {registration} n'existe pas.")
     return
 
 # modifier la disponibilité.

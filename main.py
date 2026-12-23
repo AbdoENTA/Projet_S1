@@ -4,6 +4,18 @@ from data import *
 from management import *
 from display import *
 
+
+def delete_vehicle(registration):
+    for vehicle in vehicles:
+        if vehicle["registration"] == registration:
+            vehicles.remove(vehicle)
+            print(
+                f"Le véhicule {vehicle['brand']};{vehicle['model']} "
+                "a été retiré avec succès"
+            )
+            return
+
+
 def display_menu():
     print("\n========== menu  ==========")
     print("1. Ajouter un véhicule")
@@ -42,12 +54,18 @@ def main():
                      "daily_rate":daily_rate,
                      "available":available,
                 })
-            case"2":
+            case "2":
                 while True:
-                    registration=input("registration du vehicle a supprimer :").strip()
+                    registration=input("registration de vehicule :").strip()
                     if registration.lower() == "exit":
                         break
-                    delete_vehicle(registration)
+                    for i in vehicles:
+                        if i["registration"]==registration:
+                            delete_vehicle(registration)
+                            break
+                    else:
+                        print("Erreur: le véhicule n'existe pas !! saisir à nouveau (ou tapez 'exit' pour revenir au menu principal).")
+                        continue
                     break
 
             case "3":
