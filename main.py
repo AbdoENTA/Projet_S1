@@ -43,8 +43,12 @@ def main():
                      "available":available,
                 })
             case"2":
-                registration=input("registration du vehicle a supprimer :")
-                delete_vehicle(registration)
+                while True:
+                    registration=input("registration du vehicle a supprimer :").strip()
+                    if registration.lower() == "exit":
+                        break
+                    delete_vehicle(registration)
+                    break
 
             case "3":
                 while True:
@@ -66,9 +70,17 @@ def main():
                 display_vehicles()
 
             case"6":
-                 registration=input("registration de vehicule :").strip()
-                 available=input("nouvelle disponibilite (oui/non) :").strip().lower()
-                 update_vehicle_availability(registration,available)
+                 while True:
+                     registration=input("registration de vehicule :").strip()
+                     if registration.lower() == "exit":
+                         break
+                     available=input("nouvelle disponibilite (oui/non) :").strip().lower()
+                     if available == "exit":
+                         break
+                     if available in ("oui", "non"):
+                         update_vehicle_availability(registration,available)
+                         break
+                     print("Erreur : la disponibilité doit être 'oui' ou 'non',(ou tapez 'exit' pour revenir au menu principal).")
 
             case"7":
                 display_top_category()
