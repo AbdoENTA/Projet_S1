@@ -1,7 +1,7 @@
 def save_data():
     # Garder la fonction avant de remplacer la liste
     code = ""
-    with open("data.py", "r", encoding="utf-8") as file:
+    with open("data.py", "r") as file:
         for ligne in file:
             if ligne == "vehicles = [\n":
                 break
@@ -9,7 +9,7 @@ def save_data():
         else:
             return
 
-    with open("data.py", "w", encoding="utf-8") as file:
+    with open("data.py", "w") as file:
         file.write(code)
         file.write("vehicles = [\n")
         for vehicle in vehicles:
