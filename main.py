@@ -114,9 +114,8 @@ def main():
             case _:
                 print("Erreur : ce choix n existe pes dans le menu")
 
-#had fonction dawr dyalha howa anaho kay lance main hiya lawla o ay 7aja drna liha import kaykhznha 7ta nbghiwaha
-if __name__ =="__main__":
-    main()
+
+main()
 
 
             
