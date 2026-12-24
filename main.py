@@ -14,7 +14,7 @@ def display_menu():
     print("5. Afficher tous les véhicules")
     print("6. Modifier la disponibilité")
     print("7. Afficher la catégorie dominante")
-    print("0. Exit")
+    print("0. Exit et Enregistrer les modifications")
     print("==============================================")
 
 
@@ -109,7 +109,8 @@ def main():
                 display_top_category()
             
             case"0":
-                print("Au revoir 👋")
+                save_data()
+                print("toutes les modifications ont été enregistrées avec succès, \n Au revoir 👋")
                 break
             case _:
                 print("Erreur : ce choix n existe pes dans le menu")
