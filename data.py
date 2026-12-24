@@ -27,4 +27,5 @@ vehicles = [
     {'registration': '1919-H-ma', 'brand': 'HYUNDAI', 'model': 'TUCSON', 'category': 'SUV', 'daily_rate': 650.0, 'available': 'oui'},
     {'registration': '2020-I-ma', 'brand': 'MERCEDES', 'model': 'CLASSE C', 'category': 'LUXE', 'daily_rate': 1200.0, 'available': 'oui'},
     {'registration': '2121-J-ma', 'brand': 'BMW', 'model': 'SERIE 3', 'category': 'LUXE', 'daily_rate': 1300.0, 'available': 'non'},
+    {'registration': '1111-K-ma', 'brand': 'dacia', 'model': 'logan', 'category': 'eco', 'daily_rate': 200.0, 'available': 'oui'},
 ]
